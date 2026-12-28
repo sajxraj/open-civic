@@ -6,14 +6,17 @@ export class AI {
   readonly aiClient: OpenAI;
 
   constructor() {
-    this.aiClient = new OpenAI({ apiKey: aiConfig.OPENAI_KEY });
+    this.aiClient = new OpenAI({
+      apiKey: aiConfig.OPEN_ROUTER_API,
+      baseURL: aiConfig.OPEN_ROUTER_BASE_URL,
+    });
   }
 
   async send(message: string, type: ChatType) {
     const context = this.getContext(type);
     const response = await this.aiClient.chat.completions.create({
       messages: [...context, { role: 'user', content: message }],
-      model: 'gpt-4',
+      model: aiConfig.AI_MODEL,
     });
 
     const jsonResponse = this.getJsonResponse(response);
